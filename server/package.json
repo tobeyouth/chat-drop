@@ -1,0 +1,16 @@
+{
+  "name": "chat-drop-server",
+  "version": "1.0.0",
+  "description": "Chat Drop server - fetch and summarize AI chat URLs",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "cheerio": "^1.0.0-rc.12",
+    "dotenv": "^16.3.1"
+  }
+}

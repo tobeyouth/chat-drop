@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chat Drop</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Chat Drop</h1>
+
+    <div id="action-section">
+      <button id="save-chat" class="primary-btn">保存当前会话</button>
+      <button id="select-chat" class="secondary-btn">选择并保存</button>
+      <button id="summarize-chat" class="secondary-btn">AI 总结</button>
+      <div id="summary-actions" style="display:none;">
+        <button id="copy-summary" class="secondary-btn small-btn">复制总结</button>
+        <button id="download-summary" class="secondary-btn small-btn">下载总结</button>
+        <button id="reset-summary" class="text-btn">重新总结</button>
+      </div>
+      <div id="summary-result" class="summary-box" style="display:none;"></div>
+      <div id="status-msg" class="msg"></div>
+    </div>
+
+    <div class="divider"></div>
+
+    <details class="settings-details">
+      <summary>设置</summary>
+      <div class="settings-content">
+        <div class="settings-tabs">
+          <div class="tab-header">
+            <button class="tab-btn active" data-tab="api">API 调用</button>
+            <button class="tab-btn" data-tab="local">本地服务器</button>
+          </div>
+          <div class="tab-body">
+            <div id="tab-api" class="tab-panel active">
+              <div class="field">
+                <label for="ai-provider">AI 供应商</label>
+                <select id="ai-provider">
+                  <option value="anthropic">Claude (Anthropic)</option>
+                  <option value="openai">OpenAI</option>
+                  <option value="moonshot">Moonshot (Kimi)</option>
+                  <option value="minimax">Minimax</option>
+                  <option value="custom">OpenAI 兼容 / 自定义</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="api-key">API Key</label>
+                <input type="password" id="api-key" placeholder="sk-...">
+                <div class="hint">填写后 AI 总结优先直连供应商 API；留空则使用本地服务器</div>
+              </div>
+              <div class="field">
+                <label for="api-base">API Base URL</label>
+                <input type="text" id="api-base" placeholder="https://api.anthropic.com">
+              </div>
+              <div class="field">
+                <label for="ai-model">模型</label>
+                <input type="text" id="ai-model" placeholder="claude-sonnet-4-20250514">
+              </div>
+            </div>
+            <div id="tab-local" class="tab-panel">
+              <div class="field">
+                <label for="server-url">本地服务器地址</label>
+                <input type="text" id="server-url" placeholder="http://localhost:3131">
+              </div>
+              <div class="field checkbox">
+                <label>
+                  <input type="checkbox" id="use-server">
+                  通过本地服务器保存文件
+                </label>
+              </div>
+              <div class="field">
+                <label for="save-path">保存路径</label>
+                <input type="text" id="save-path" placeholder="~/chat-drop/drops/">
+                <div class="hint">开启服务器时写入该目录；独立运行时作为浏览器下载子目录</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="field">
+          <label for="summary-prompt">总结提示词</label>
+          <textarea id="summary-prompt" rows="3">帮我总结当前会话的内容，输出为 markdown 格式</textarea>
+        </div>
+        <button id="save-settings">保存设置</button>
+        <div id="settings-msg" class="msg"></div>
+      </div>
+    </details>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
